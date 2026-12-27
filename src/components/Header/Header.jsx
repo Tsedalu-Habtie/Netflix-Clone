@@ -75,8 +75,8 @@ const Header = () => {
           {/* notification */}
           <button className={Styles.iconButton}>
             {/* notification icon */}
-            <Bell size={20} />
-            <span className={Styles.notificationBadge}>4</span>
+            <Bell size={22} />
+            <span className={Styles.notificationBadge}>11</span>
           </button>
 
           {/* profile */}

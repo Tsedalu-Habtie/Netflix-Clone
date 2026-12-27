@@ -21,11 +21,13 @@ const SlideShow = ({ title, movies }) => {
             1200: { slidesPerView: 5.8 },
           }}
         >
-          {movies?.map((movie) => (
-            <SwiperSlide key={movie.id}>
-              <MovieCard movie={movie} />
-            </SwiperSlide>
-          ))}
+          {movies
+            ?.filter((movie) => movie.poster_path)
+            .map((movie) => (
+              <SwiperSlide key={movie.id}>
+                <MovieCard movie={movie} />
+              </SwiperSlide>
+            ))}
         </Swiper>
       </div>
     </div>
