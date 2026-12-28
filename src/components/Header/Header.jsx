@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import logo from "../../assets/image/logo.png";
 import { Link } from "react-router";
 
-import { Search, Bell, User, ChevronDown } from "lucide-react";
+import { Search, Bell, User, ChevronDown, Menu, X } from "lucide-react";
 
 import Styles from "./Header.module.css";
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // for buler
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,10 +28,22 @@ const Header = () => {
   return (
     <header className={`${Styles.header} ${isScrolled ? Styles.scrolled : ""}`}>
       <div className={Styles.container}>
+        <button
+          type="button"
+          className={Styles.menuButton}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
         {/* logo */}
         <img className={Styles.logo} src={logo} alt="" />
         {/* navigation */}
-        <nav className={Styles.nav}>
+        <nav
+          className={`${Styles.nav} ${isMenuOpen ? Styles.navOpen : ""}`}
+          onClick={() => setIsMenuOpen(false)}
+        >
           <Link className={Styles.navLink} to="">
             Tv Show
           </Link>

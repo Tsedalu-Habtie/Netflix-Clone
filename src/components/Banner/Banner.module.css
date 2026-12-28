@@ -71,10 +71,50 @@
 }
 
 @media (max-width: 768px) {
-  .contents { padding-top: 160px; }
-  .logoImg { width: 100px; }
-  .title { font-size: 2rem; }
-  .description { font-size: 16px; height: auto; }
-  .button { padding: 0.4rem 1rem; margin-right: 0; }
-  .fadeBottom { height: 6rem; }
+  .contents {
+    padding-top: 160px;
+  }
+  .logoImg {
+    width: 100px;
+  }
+  .title {
+    font-size: 2rem;
+  }
+  .description {
+    font-size: 16px;
+    height: auto;
+  }
+  .button {
+    padding: 0.4rem 1rem;
+    margin-right: 0;
+  }
+  .fadeBottom {
+    height: 6rem;
+  }
+}
+.description {
+  height: auto;
+  padding-right: 15px;
+}
+
+@media (max-width: 480px) {
+  .contents {
+    padding-top: 110px;
+  }
+  .title {
+    font-size: 1.6rem;
+  }
+  .description {
+    font-size: 14px;
+  }
+  .buttonContainer {
+    gap: 0.5rem;
+  }
+  .button {
+    font-size: 14px;
+  }
+  .button svg {
+    width: 18px;
+    height: 18px;
+  }
 }
